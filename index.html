@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAKRA CARS — Drive the Night</title>
+  <meta name="description" content="CHAKRA CARS — A fictional electric grand tourer brand forged in total darkness. Every part designed to disappear into one line of light." />
+
+  <!-- Google Fonts: Archivo (expanded 125% width), Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300;125,400&family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Fixed Film Grain Overlay (drawn once to offscreen canvas, shifted ~8fps) -->
+  <canvas id="grain-canvas" class="grain-overlay" aria-hidden="true"></canvas>
+
+  <!-- Custom Headlight Cursor (desktop pointer: fine only) -->
+  <div id="custom-cursor" class="cursor" aria-hidden="true">
+    <div class="cursor__ring"></div>
+    <div class="cursor__dot"></div>
+    <div class="cursor__bar"></div>
+    <span class="cursor__label hud-text"></span>
+  </div>
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading CHAKRA CARS experience">
+    <div class="preloader__inner">
+      <div class="preloader__wordmark display-wordmark">CHAKRA CARS</div>
+      <div class="preloader__track" aria-hidden="true">
+        <div id="preloader-line" class="preloader__line"></div>
+      </div>
+      <div id="preloader-pct" class="preloader__pct hud-text">000</div>
+    </div>
+  </div>
+
+  <!-- Navigation (fixed, transparent, mix-blend-mode: difference) -->
+  <header id="site-nav" class="site-nav">
+    <a href="#hero" class="site-nav__brand display-wordmark" data-cursor="VIEW">CHAKRA CARS</a>
+    <nav class="site-nav__links" aria-label="Primary">
+      <a href="#lineup" class="hud-text" data-cursor="VIEW">Models</a>
+      <a href="#dismantle" class="hud-text" data-cursor="VIEW">Technology</a>
+      <a href="#reserve" class="hud-text" data-cursor="RESERVE">Reserve</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ================================================================
+         SECTION 1 — HERO (Pinned scrollytelling canvas)
+         ================================================================ -->
+    <section id="hero" class="pinned-wrapper hero-wrapper" aria-label="Hero showcase">
+      <div class="pinned-stage hero-stage">
+        <canvas id="hero-canvas" class="sequence-canvas" aria-hidden="true"></canvas>
+
+        <!-- Static frames container for prefers-reduced-motion -->
+        <div id="hero-reduced" class="reduced-frames" aria-hidden="true"></div>
+
+        <!-- Story chapters (placed in empty sky above the car) -->
+        <div class="hero-chapters">
+          <!-- Chapter 01 (0–12%) -->
+          <div class="hero-chapter hero-chapter--opening is-active" data-chapter="0">
+            <h1 class="display-title hero-chapter__title">
+              <span class="reveal-mask"><span class="reveal-line">CHAKRA CARS</span></span>
+            </h1>
+            <p class="body-copy hero-chapter__sub">
+              <span class="reveal-mask"><span class="reveal-line">The city is asleep.</span></span>
+            </p>
+            <div class="hero-scroll-hint" aria-hidden="true">
+              <span class="hud-text">SCROLL TO WAKE IT</span>
+              <span class="hero-scroll-hint__line"></span>
+            </div>
+          </div>
+
+          <!-- Chapter 02 (22–40%) -->
+          <div class="hero-chapter" data-chapter="1">
+            <h2 class="display-heading">
+              <span class="reveal-mask"><span class="reveal-line">It doesn’t need</span></span>
+              <span class="reveal-mask"><span class="reveal-line">the city’s light.</span></span>
+            </h2>
+          </div>
+
+          <!-- Chapter 03 (50–68%) -->
+          <div class="hero-chapter" data-chapter="2">
+            <h2 class="display-heading">
+              <span class="reveal-mask"><span class="reveal-line">It brings its own.</span></span>
+            </h2>
+          </div>
+
+          <!-- Chapter 04 (80–100%) -->
+          <div class="hero-chapter hero-chapter--finale" data-chapter="3">
+            <h2 class="display-title hero-chapter__model">
+              <span class="reveal-mask"><span class="reveal-line">GT-E</span></span>
+            </h2>
+            <p class="hud-text hero-chapter__specs">
+              <span class="reveal-mask"><span class="reveal-line">0–100 KM/H 3.1S · 640 KM RANGE · DUAL MOTOR</span></span>
+            </p>
+            <div class="reveal-mask">
+              <span class="reveal-line">
+                <a href="#dismantle" class="text-link hud-text" data-cursor="VIEW">Discover the GT-E <span aria-hidden="true">→</span></a>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left-edge HUD -->
+        <aside class="hero-hud" aria-label="Telemetry">
+          <div class="hero-hud__chapter">
+            <span class="hero-hud__tick" aria-hidden="true"></span>
+            <span id="hud-chapter" class="hud-text">01/04</span>
+          </div>
+          <div class="hero-hud__metrics">
+            <div class="hero-hud__metric">
+              <span id="hud-speed" class="hud-text hero-hud__value">000</span>
+              <span class="hud-text hero-hud__unit">KM/H</span>
+            </div>
+            <div class="hero-hud__metric">
+              <span id="hud-distance" class="hud-text hero-hud__value">0.0</span>
+              <span class="hud-text hero-hud__unit">KM</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Bottom 1px Xenon progress line -->
+        <div class="stage-progress" aria-hidden="true">
+          <div id="hero-progress" class="stage-progress__fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2 — STATEMENT (Not pinned, 100vh)
+         ================================================================ -->
+    <section id="statement" class="statement-section" aria-label="Engineering statement">
+      <div class="statement-inner">
+        <p class="hud-text statement-label">02 — ENGINEERING</p>
+        <h2 id="statement-text" class="display-statement">
+          Every part was designed to disappear into one line of light.
+        </h2>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3 — DISMANTLE (Pinned scrollytelling canvas)
+         ================================================================ -->
+    <section id="dismantle" class="pinned-wrapper dismantle-wrapper" aria-label="Vehicle architecture dismantle">
+      <div class="pinned-stage dismantle-stage">
+        <canvas id="dismantle-canvas" class="sequence-canvas" aria-hidden="true"></canvas>
+
+        <!-- Static frames container for prefers-reduced-motion -->
+        <div id="dismantle-reduced" class="reduced-frames" aria-hidden="true"></div>
+
+        <!-- Title top-left -->
+        <div class="dismantle-header">
+          <p class="hud-text section-eyebrow">ARCHITECTURE</p>
+          <h2 class="display-heading dismantle-title" data-reveal>
+            <span class="reveal-mask"><span class="reveal-line">Look closer.</span></span>
+          </h2>
+        </div>
+
+        <!-- Callouts container (populated & positioned from config.js) -->
+        <div id="dismantle-callouts" class="dismantle-callouts" aria-label="Component specifications"></div>
+
+        <!-- Bottom 1px Xenon progress line -->
+        <div class="stage-progress" aria-hidden="true">
+          <div id="dismantle-progress" class="stage-progress__fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4 — LINEUP (Hover accordion, not pinned, 100vh)
+         ================================================================ -->
+    <section id="lineup" class="lineup-section" aria-label="Vehicle lineup">
+      <div class="lineup-header">
+        <p class="hud-text section-eyebrow">03 — THE LINEUP</p>
+        <h2 class="display-heading lineup-title" data-reveal>
+          <span class="reveal-mask"><span class="reveal-line">Five ways to drive the night.</span></span>
+        </h2>
+      </div>
+
+      <!-- Populated from config.js -->
+      <div id="lineup-accordion" class="lineup-accordion" role="region" aria-label="Model selector"></div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5 — RESERVE (100vh)
+         ================================================================ -->
+    <section id="reserve" class="reserve-section" aria-label="Reservation">
+      <div class="reserve-inner">
+        <h2 class="display-title reserve-title" data-reveal>
+          <span class="reveal-mask"><span class="reveal-line">Drive the night.</span></span>
+        </h2>
+        <p class="body-copy reserve-copy" data-reveal>
+          <span class="reveal-mask"><span class="reveal-line">Early build slots for the GT-E are now open. Quietly allocated in order of request.</span></span>
+        </p>
+        <button id="reserve-btn" type="button" class="reserve-btn hud-text" data-cursor="RESERVE">
+          <span class="reserve-btn__tick" aria-hidden="true"></span>
+          <span>RESERVE YOUR CHAKRA CARS</span>
+        </button>
+        <p id="reserve-status" class="reserve-status hud-text" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="site-footer__top">
+      <div class="site-footer__brand-col">
+        <div class="display-wordmark site-footer__wordmark">CHAKRA CARS</div>
+        <p class="hud-text site-footer__note">PRECISION ELECTRIC MOBILITY</p>
+      </div>
+      <div class="site-footer__cols">
+        <div class="site-footer__col">
+          <span class="hud-text site-footer__heading">MODELS</span>
+          <a href="#lineup" class="hud-text" data-model-jump="gt-e" data-cursor="VIEW">GT-E</a>
+          <a href="#lineup" class="hud-text" data-model-jump="s" data-cursor="VIEW">S</a>
+          <a href="#lineup" class="hud-text" data-model-jump="x" data-cursor="VIEW">X</a>
+          <a href="#lineup" class="hud-text" data-model-jump="r" data-cursor="VIEW">R</a>
+          <a href="#lineup" class="hud-text" data-model-jump="one" data-cursor="VIEW">ONE</a>
+        </div>
+        <div class="site-footer__col">
+          <span class="hud-text site-footer__heading">ENGINEERING</span>
+          <a href="#statement" class="hud-text" data-cursor="VIEW">Philosophy</a>
+          <a href="#dismantle" class="hud-text" data-cursor="VIEW">Architecture</a>
+          <a href="#dismantle" class="hud-text" data-cursor="VIEW">Battery Pack</a>
+          <a href="#dismantle" class="hud-text" data-cursor="VIEW">Light Signature</a>
+        </div>
+        <div class="site-footer__col">
+          <span class="hud-text site-footer__heading">CONTACT</span>
+          <a href="#reserve" class="hud-text" data-cursor="RESERVE">Reserve</a>
+          <a href="#reserve" class="hud-text" data-cursor="VIEW">Showrooms</a>
+          <a href="#reserve" class="hud-text" data-cursor="VIEW">Press</a>
+          <a href="#reserve" class="hud-text" data-cursor="VIEW">Legal</a>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <span class="hud-text">© 2026 CHAKRA CARS — FICTIONAL BRAND</span>
+      <span class="hud-text">ALL LIGHT. NO NOISE.</span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

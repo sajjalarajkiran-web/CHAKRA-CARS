@@ -1,0 +1,21 @@
+# Raw source frame exports & archives (not needed by the live site)
+clip1-jpg-frames/
+clip2-jpg-frames/
+clip3-jpg-frames/
+flow-clip-jpg-frames/
+*.zip
+*.mp4
+
+# Root draft reference images
+/car.webp
+/e1.webp
+/e2.webp
+/k1.webp
+/k2.webp
+/k3.webp
+/k4.webp
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
