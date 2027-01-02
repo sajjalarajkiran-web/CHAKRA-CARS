@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHAKRA CARS — Drive the Night</title>
-  <meta name="description" content="CHAKRA CARS — A fictional electric grand tourer brand forged in total darkness. Every part designed to disappear into one line of light." />
+  <title>CHAKRA CARS — Self-Drive Car Rentals in Anantapur | 24/7 Services</title>
+  <meta name="description" content="CHAKRA CARS — Premium self-drive car rentals in Saradanagar, Anantapur, Andhra Pradesh. 24/7 service for local and outstation trips. Book Mahindra XUV 3XO and Maruti Suzuki Swift Dzire online." />
+  <meta property="og:title" content="CHAKRA CARS — Self-Drive Car Rentals | Anantapur" />
+  <meta property="og:description" content="Your Journey, Your Freedom. Premium self-drive car rentals in Saradanagar, Anantapur with 24/7 assistance." />
+  <meta property="og:type" content="website" />
 
   <!-- Google Fonts: Archivo (expanded 125% width), Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,6 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300;125,400&family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/platform.css" />
 </head>
 <body>
 
@@ -27,9 +31,10 @@
   </div>
 
   <!-- Preloader -->
-  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading CHAKRA CARS experience">
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading CHAKRA CARS">
     <div class="preloader__inner">
       <div class="preloader__wordmark display-wordmark">CHAKRA CARS</div>
+      <div class="hud-text" style="color: var(--gold); letter-spacing: 0.22em;">CAR RENTALS</div>
       <div class="preloader__track" aria-hidden="true">
         <div id="preloader-line" class="preloader__line"></div>
       </div>
@@ -37,79 +42,95 @@
     </div>
   </div>
 
-  <!-- Navigation (fixed, transparent, mix-blend-mode: difference) -->
+  <!-- Navigation (fixed, transparent, mix-blend-mode: difference on dark canvas) -->
   <header id="site-nav" class="site-nav">
-    <a href="#hero" class="site-nav__brand display-wordmark" data-cursor="VIEW">CHAKRA CARS</a>
+    <a href="#hero" class="site-nav__brand display-wordmark" data-cursor="HOME" style="display:flex; flex-direction:column; gap:3px;">
+      <span>CHAKRA CARS</span>
+      <span class="hud-text" style="font-size:9px; letter-spacing:0.22em; color:#C9A45C;">CAR RENTALS</span>
+    </a>
     <nav class="site-nav__links" aria-label="Primary">
-      <a href="#lineup" class="hud-text" data-cursor="VIEW">Models</a>
-      <a href="#dismantle" class="hud-text" data-cursor="VIEW">Technology</a>
-      <a href="#reserve" class="hud-text" data-cursor="RESERVE">Reserve</a>
+      <a href="#hero" class="hud-text hide-nav-sm" data-cursor="HOME">Home</a>
+      <a href="#our-cars" class="hud-text" data-cursor="VIEW">Our Cars</a>
+      <a href="#how-it-works" class="hud-text hide-nav-sm" data-cursor="VIEW">How It Works</a>
+      <a href="#about" class="hud-text hide-nav-sm" data-cursor="VIEW">About Us</a>
+      <a href="#contact" class="hud-text hide-nav-sm" data-cursor="CONTACT">Contact</a>
+      <a href="book.html" class="hud-text" style="border:1px solid #C9A45C; color:#C9A45C; padding:8px 14px;" data-cursor="BOOK">Book Now</a>
     </nav>
   </header>
 
   <main id="main-content">
 
     <!-- ================================================================
-         SECTION 1 — HERO (Pinned scrollytelling canvas)
+         SECTION 1 — PINNED 3D CANVAS HERO (existing animations preserved)
          ================================================================ -->
-    <section id="hero" class="pinned-wrapper hero-wrapper" aria-label="Hero showcase">
+    <section id="hero" class="pinned-wrapper hero-wrapper" aria-label="Welcome to CHAKRA CARS">
       <div class="pinned-stage hero-stage">
         <canvas id="hero-canvas" class="sequence-canvas" aria-hidden="true"></canvas>
 
         <!-- Static frames container for prefers-reduced-motion -->
         <div id="hero-reduced" class="reduced-frames" aria-hidden="true"></div>
 
-        <!-- Story chapters (placed in empty sky above the car) -->
+        <!-- Story chapters (placed in empty dark sky above the car) -->
         <div class="hero-chapters">
-          <!-- Chapter 01 (0–12%) -->
-          <div class="hero-chapter hero-chapter--opening is-active" data-chapter="0">
-            <h1 class="display-title hero-chapter__title">
-              <span class="reveal-mask"><span class="reveal-line">CHAKRA CARS</span></span>
-            </h1>
-            <p class="body-copy hero-chapter__sub">
-              <span class="reveal-mask"><span class="reveal-line">The city is asleep.</span></span>
+          <!-- Chapter 01 (0–22%) -->
+          <div class="hero-chapter hero-chapter--opening is-active" data-chapter="0" style="pointer-events:auto;">
+            <p class="hud-text" style="color: var(--gold); letter-spacing: 0.2em;">
+              <span class="reveal-mask"><span class="reveal-line">SARADANAGAR, ANANTAPUR · 24/7 SERVICES</span></span>
             </p>
+            <h1 class="display-title hero-chapter__title" style="font-size: clamp(32px, 5.4vw, 92px);">
+              <span class="reveal-mask"><span class="reveal-line">WELCOME TO CHAKRA CARS</span></span>
+            </h1>
+            <p class="body-copy hero-chapter__sub" style="font-size: clamp(16px, 1.4vw, 21px);">
+              <span class="reveal-mask"><span class="reveal-line">Your Journey, Your Freedom.</span></span>
+            </p>
+            <p class="hud-text" style="color: var(--bone); opacity: 0.85;">
+              <span class="reveal-mask"><span class="reveal-line">Premium Self-Drive Car Rentals | 24/7 Services</span></span>
+            </p>
+            <div style="margin-top: 10px;">
+              <a href="#our-cars" class="btn-gold" data-cursor="EXPLORE">Explore Our Cars <span aria-hidden="true">→</span></a>
+            </div>
             <div class="hero-scroll-hint" aria-hidden="true">
-              <span class="hud-text">SCROLL TO WAKE IT</span>
-              <span class="hero-scroll-hint__line"></span>
+              <span class="hud-text">SCROLL TO EXPLORE</span>
+              <span class="hero-scroll-hint__line" style="background-color: var(--gold);"></span>
             </div>
           </div>
 
-          <!-- Chapter 02 (22–40%) -->
+          <!-- Chapter 02 (28–48%) -->
           <div class="hero-chapter" data-chapter="1">
             <h2 class="display-heading">
-              <span class="reveal-mask"><span class="reveal-line">It doesn’t need</span></span>
-              <span class="reveal-mask"><span class="reveal-line">the city’s light.</span></span>
+              <span class="reveal-mask"><span class="reveal-line">Self-drive freedom</span></span>
+              <span class="reveal-mask"><span class="reveal-line">across Anantapur.</span></span>
             </h2>
           </div>
 
-          <!-- Chapter 03 (50–68%) -->
+          <!-- Chapter 03 (54–74%) -->
           <div class="hero-chapter" data-chapter="2">
             <h2 class="display-heading">
-              <span class="reveal-mask"><span class="reveal-line">It brings its own.</span></span>
+              <span class="reveal-mask"><span class="reveal-line">Ready whenever</span></span>
+              <span class="reveal-mask"><span class="reveal-line">your road calls.</span></span>
             </h2>
           </div>
 
           <!-- Chapter 04 (80–100%) -->
           <div class="hero-chapter hero-chapter--finale" data-chapter="3">
-            <h2 class="display-title hero-chapter__model">
-              <span class="reveal-mask"><span class="reveal-line">GT-E</span></span>
+            <h2 class="display-title hero-chapter__model" style="font-size: clamp(32px, 5vw, 84px);">
+              <span class="reveal-mask"><span class="reveal-line">PICK UP &amp; DRIVE.</span></span>
             </h2>
-            <p class="hud-text hero-chapter__specs">
-              <span class="reveal-mask"><span class="reveal-line">0–100 KM/H 3.1S · 640 KM RANGE · DUAL MOTOR</span></span>
+            <p class="hud-text hero-chapter__specs" style="color: var(--gold);">
+              <span class="reveal-mask"><span class="reveal-line">SARADANAGAR, ANANTAPUR · OFFLINE CASH &amp; UPI</span></span>
             </p>
             <div class="reveal-mask">
               <span class="reveal-line">
-                <a href="#dismantle" class="text-link hud-text" data-cursor="VIEW">Discover the GT-E <span aria-hidden="true">→</span></a>
+                <a href="#our-cars" class="btn-gold-outline" data-cursor="EXPLORE">Explore Our Cars <span aria-hidden="true">→</span></a>
               </span>
             </div>
           </div>
         </div>
 
         <!-- Left-edge HUD -->
-        <aside class="hero-hud" aria-label="Telemetry">
+        <aside class="hero-hud" aria-label="Journey telemetry">
           <div class="hero-hud__chapter">
-            <span class="hero-hud__tick" aria-hidden="true"></span>
+            <span class="hero-hud__tick" style="background-color: var(--gold);" aria-hidden="true"></span>
             <span id="hud-chapter" class="hud-text">01/04</span>
           </div>
           <div class="hero-hud__metrics">
@@ -124,29 +145,29 @@
           </div>
         </aside>
 
-        <!-- Bottom 1px Xenon progress line -->
+        <!-- Bottom 1px progress line -->
         <div class="stage-progress" aria-hidden="true">
-          <div id="hero-progress" class="stage-progress__fill"></div>
+          <div id="hero-progress" class="stage-progress__fill" style="background-color: var(--gold);"></div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         SECTION 2 — STATEMENT (Not pinned, 100vh)
+         SECTION 2 — BRAND STATEMENT
          ================================================================ -->
-    <section id="statement" class="statement-section" aria-label="Engineering statement">
+    <section id="statement" class="statement-section" aria-label="Brand statement">
       <div class="statement-inner">
-        <p class="hud-text statement-label">02 — ENGINEERING</p>
+        <p class="hud-text eyebrow-gold">SELF-DRIVE · 24/7 SERVICES</p>
         <h2 id="statement-text" class="display-statement">
-          Every part was designed to disappear into one line of light.
+          Your journey, your freedom — local and outstation drives from Saradanagar.
         </h2>
       </div>
     </section>
 
     <!-- ================================================================
-         SECTION 3 — DISMANTLE (Pinned scrollytelling canvas)
+         SECTION 3 — PINNED DISMANTLE SHOWCASE (existing animation preserved)
          ================================================================ -->
-    <section id="dismantle" class="pinned-wrapper dismantle-wrapper" aria-label="Vehicle architecture dismantle">
+    <section id="dismantle" class="pinned-wrapper dismantle-wrapper" aria-label="Vehicle care and quality">
       <div class="pinned-stage dismantle-stage">
         <canvas id="dismantle-canvas" class="sequence-canvas" aria-hidden="true"></canvas>
 
@@ -155,53 +176,218 @@
 
         <!-- Title top-left -->
         <div class="dismantle-header">
-          <p class="hud-text section-eyebrow">ARCHITECTURE</p>
+          <p class="hud-text eyebrow-gold">CARE &amp; RELIABILITY</p>
           <h2 class="display-heading dismantle-title" data-reveal>
-            <span class="reveal-mask"><span class="reveal-line">Look closer.</span></span>
+            <span class="reveal-mask"><span class="reveal-line">Checked for every mile.</span></span>
           </h2>
         </div>
 
         <!-- Callouts container (populated & positioned from config.js) -->
-        <div id="dismantle-callouts" class="dismantle-callouts" aria-label="Component specifications"></div>
+        <div id="dismantle-callouts" class="dismantle-callouts" aria-label="Service highlights"></div>
 
-        <!-- Bottom 1px Xenon progress line -->
+        <!-- Bottom 1px progress line -->
         <div class="stage-progress" aria-hidden="true">
-          <div id="dismantle-progress" class="stage-progress__fill"></div>
+          <div id="dismantle-progress" class="stage-progress__fill" style="background-color: var(--gold);"></div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         SECTION 4 — LINEUP (Hover accordion, not pinned, 100vh)
+         SECTION 4 — OUR CARS (Live Supabase fleet + 2-photo switcher)
          ================================================================ -->
-    <section id="lineup" class="lineup-section" aria-label="Vehicle lineup">
-      <div class="lineup-header">
-        <p class="hud-text section-eyebrow">03 — THE LINEUP</p>
-        <h2 class="display-heading lineup-title" data-reveal>
-          <span class="reveal-mask"><span class="reveal-line">Five ways to drive the night.</span></span>
-        </h2>
-      </div>
+    <section id="our-cars" class="platform-section platform-section--navy" aria-label="Our rental vehicles">
+      <div class="platform-container">
+        <div class="platform-head">
+          <div>
+            <p class="hud-text eyebrow-gold">OUR FLEET</p>
+            <h2 class="display-heading" data-reveal>
+              <span class="reveal-mask"><span class="reveal-line">Our Cars.</span></span>
+            </h2>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
+            <p class="body-copy" style="color:var(--fog); text-align:right;">
+              Self-drive pickup from <span data-biz="pickupAddress">Saradanagar, Anantapur, Andhra Pradesh, India</span>.
+            </p>
+            <a href="status.html" class="text-link hud-text" data-cursor="VIEW">Check Booking Status <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
 
-      <!-- Populated from config.js -->
-      <div id="lineup-accordion" class="lineup-accordion" role="region" aria-label="Model selector"></div>
+        <div id="fleet-grid" class="fleet-grid" aria-live="polite">
+          <!-- Populated dynamically by js/fleet.js -->
+        </div>
+
+        <p id="fleet-sync-note" class="hud-text" style="margin-top:24px; color:var(--fog);"></p>
+      </div>
     </section>
 
     <!-- ================================================================
-         SECTION 5 — RESERVE (100vh)
+         SECTION 5 — HOW IT WORKS (5 steps)
          ================================================================ -->
-    <section id="reserve" class="reserve-section" aria-label="Reservation">
-      <div class="reserve-inner">
-        <h2 class="display-title reserve-title" data-reveal>
-          <span class="reveal-mask"><span class="reveal-line">Drive the night.</span></span>
-        </h2>
-        <p class="body-copy reserve-copy" data-reveal>
-          <span class="reveal-mask"><span class="reveal-line">Early build slots for the GT-E are now open. Quietly allocated in order of request.</span></span>
-        </p>
-        <button id="reserve-btn" type="button" class="reserve-btn hud-text" data-cursor="RESERVE">
-          <span class="reserve-btn__tick" aria-hidden="true"></span>
-          <span>RESERVE YOUR CHAKRA CARS</span>
-        </button>
-        <p id="reserve-status" class="reserve-status hud-text" aria-live="polite"></p>
+    <section id="how-it-works" class="platform-section" aria-label="How booking works">
+      <div class="platform-container">
+        <div class="platform-head">
+          <div>
+            <p class="hud-text eyebrow-gold">BOOKING PROCESS</p>
+            <h2 class="display-heading" data-reveal>
+              <span class="reveal-mask"><span class="reveal-line">How It Works.</span></span>
+            </h2>
+          </div>
+          <p class="body-copy" style="color:var(--fog);">
+            Every booking is manually approved by our team. Payments are completed offline via Cash or UPI only.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="hud-text step-card__num">01</span>
+            <p class="step-card__title">Select your preferred car.</p>
+          </div>
+          <div class="step-card">
+            <span class="hud-text step-card__num">02</span>
+            <p class="step-card__title">Enter your travel details.</p>
+          </div>
+          <div class="step-card">
+            <span class="hud-text step-card__num">03</span>
+            <p class="step-card__title">Submit your booking request.</p>
+          </div>
+          <div class="step-card">
+            <span class="hud-text step-card__num">04</span>
+            <p class="step-card__title">Receive booking approval.</p>
+          </div>
+          <div class="step-card">
+            <span class="hud-text step-card__num">05</span>
+            <p class="step-card__title">Collect your car and enjoy your journey.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 6 — WHY CHOOSE CHAKRA CARS
+         ================================================================ -->
+    <section id="why-us" class="platform-section platform-section--navy" aria-label="Why choose CHAKRA CARS">
+      <div class="platform-container">
+        <div class="platform-head">
+          <div>
+            <p class="hud-text eyebrow-gold">THE DIFFERENCE</p>
+            <h2 class="display-heading" data-reveal>
+              <span class="reveal-mask"><span class="reveal-line">Why Choose Us.</span></span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="hud-text pillar-card__index">01</span>
+            <h3 class="pillar-card__title">Premium and well-maintained vehicles</h3>
+            <p class="pillar-card__desc">Clean, inspected cars prepared before every self-drive handover.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="hud-text pillar-card__index">02</span>
+            <h3 class="pillar-card__title">Affordable rental pricing</h3>
+            <p class="pillar-card__desc">Clear daily and configurable hourly rates with zero hidden online fees.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="hud-text pillar-card__index">03</span>
+            <h3 class="pillar-card__title">Self-drive car rentals</h3>
+            <p class="pillar-card__desc">Travel privately at your own pace with complete flexibility.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="hud-text pillar-card__index">04</span>
+            <h3 class="pillar-card__title">24/7 assistance</h3>
+            <p class="pillar-card__desc">Reach our Anantapur team round the clock on phone or WhatsApp.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="hud-text pillar-card__index">05</span>
+            <h3 class="pillar-card__title">Local and outstation trips</h3>
+            <p class="pillar-card__desc">Suited for city plans, family visits, business travel, and highway drives.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="hud-text pillar-card__index">06</span>
+            <h3 class="pillar-card__title">Easy booking process</h3>
+            <p class="pillar-card__desc">Simple multi-step request flow with live reference tracking and direct approval.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 7 — ABOUT US
+         ================================================================ -->
+    <section id="about" class="platform-section" aria-label="About CHAKRA CARS">
+      <div class="platform-container">
+        <div class="contact-grid">
+          <div>
+            <p class="hud-text eyebrow-gold">ABOUT US</p>
+            <h2 class="display-heading" data-reveal>
+              <span class="reveal-mask"><span class="reveal-line">Driven by trust.</span></span>
+            </h2>
+            <p id="about-copy" class="body-copy" style="margin-top:24px; color:var(--bone);" data-biz="aboutText">
+              CHAKRA CARS offers reliable, well-maintained self-drive cars from Saradanagar, Anantapur. Whether you need a car for city errands or an outstation journey, our 24/7 service keeps your travel simple and independent.
+            </p>
+            <div style="margin-top:32px; display:flex; flex-wrap:wrap; gap:14px;">
+              <a href="book.html" class="btn-gold" data-cursor="BOOK">Book Now <span aria-hidden="true">→</span></a>
+              <a href="status.html" class="btn-outline" data-cursor="VIEW">Track Booking</a>
+            </div>
+          </div>
+
+          <div class="contact-panel">
+            <p class="hud-text" style="color:var(--gold);">RENTAL &amp; PAYMENT TERMS</p>
+            <ul id="rental-terms-list" style="list-style:none; display:flex; flex-direction:column; gap:12px; font-size:14px; color:var(--fog); line-height:1.55;">
+              <li>— Valid original driving licence and government ID are required at pickup.</li>
+              <li>— Collection and return take place strictly at our Saradanagar, Anantapur pickup location (no home delivery).</li>
+              <li>— All bookings start as PENDING until manually approved by our team.</li>
+              <li>— Payments are offline only via Cash or UPI after approval. We never request PINs or card details.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 8 — CONTACT
+         ================================================================ -->
+    <section id="contact" class="platform-section platform-section--navy" aria-label="Contact CHAKRA CARS">
+      <div class="platform-container">
+        <div class="platform-head">
+          <div>
+            <p class="hud-text eyebrow-gold">CONTACT</p>
+            <h2 class="display-heading" data-reveal>
+              <span class="reveal-mask"><span class="reveal-line">Start your trip.</span></span>
+            </h2>
+          </div>
+          <p class="body-copy" style="color:var(--fog);">
+            24/7 self-drive car rental assistance. Reach us directly by phone or WhatsApp.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <div class="contact-row">
+              <span class="hud-text" style="color:var(--gold);">PRIMARY PHONE</span><br />
+              <a id="contact-phone-1" href="tel:+919000490096" class="contact-link" data-cursor="CALL">90004 90096</a>
+            </div>
+            <div class="contact-row">
+              <span class="hud-text" style="color:var(--gold);">SECONDARY PHONE</span><br />
+              <a id="contact-phone-2" href="tel:+919000780970" class="contact-link" data-cursor="CALL">90007 80970</a>
+            </div>
+            <div class="contact-row">
+              <span class="hud-text" style="color:var(--gold);">PICKUP LOCATION (NO HOME DELIVERY)</span>
+              <p class="body-copy" style="margin-top:8px;" data-biz="pickupAddress">Saradanagar, Anantapur, Andhra Pradesh, India</p>
+            </div>
+          </div>
+
+          <div class="contact-panel">
+            <p class="hud-text" style="color:var(--gold);">DIRECT CHANNELS</p>
+            <p class="body-copy" style="color:var(--fog);">
+              Have questions about availability, pricing, or booking approval? Message us on WhatsApp or open our pickup location on Google Maps.
+            </p>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <a id="contact-whatsapp" href="https://wa.me/919000490096" target="_blank" rel="noopener" class="btn-gold" data-cursor="CHAT">WhatsApp Us <span aria-hidden="true">→</span></a>
+              <a id="contact-maps" href="https://www.google.com/maps/search/?api=1&query=Saradanagar+Anantapur+Andhra+Pradesh+India" target="_blank" rel="noopener" class="btn-outline" data-cursor="MAP">Open Google Maps <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -212,40 +398,44 @@
     <div class="site-footer__top">
       <div class="site-footer__brand-col">
         <div class="display-wordmark site-footer__wordmark">CHAKRA CARS</div>
-        <p class="hud-text site-footer__note">PRECISION ELECTRIC MOBILITY</p>
+        <p class="hud-text" style="color:var(--gold);">CAR RENTALS</p>
+        <p class="hud-text site-footer__note">Self-Drive Car Rentals | 24/7 Services</p>
+        <p class="hud-text site-footer__note" data-biz="pickupAddress">Saradanagar, Anantapur, Andhra Pradesh, India</p>
       </div>
       <div class="site-footer__cols">
         <div class="site-footer__col">
-          <span class="hud-text site-footer__heading">MODELS</span>
-          <a href="#lineup" class="hud-text" data-model-jump="gt-e" data-cursor="VIEW">GT-E</a>
-          <a href="#lineup" class="hud-text" data-model-jump="s" data-cursor="VIEW">S</a>
-          <a href="#lineup" class="hud-text" data-model-jump="x" data-cursor="VIEW">X</a>
-          <a href="#lineup" class="hud-text" data-model-jump="r" data-cursor="VIEW">R</a>
-          <a href="#lineup" class="hud-text" data-model-jump="one" data-cursor="VIEW">ONE</a>
+          <span class="hud-text site-footer__heading">NAVIGATION</span>
+          <a href="#hero" class="hud-text" data-cursor="HOME">Home</a>
+          <a href="#our-cars" class="hud-text" data-cursor="VIEW">Our Cars</a>
+          <a href="#how-it-works" class="hud-text" data-cursor="VIEW">How It Works</a>
+          <a href="#about" class="hud-text" data-cursor="VIEW">About Us</a>
+          <a href="#contact" class="hud-text" data-cursor="CONTACT">Contact</a>
         </div>
         <div class="site-footer__col">
-          <span class="hud-text site-footer__heading">ENGINEERING</span>
-          <a href="#statement" class="hud-text" data-cursor="VIEW">Philosophy</a>
-          <a href="#dismantle" class="hud-text" data-cursor="VIEW">Architecture</a>
-          <a href="#dismantle" class="hud-text" data-cursor="VIEW">Battery Pack</a>
-          <a href="#dismantle" class="hud-text" data-cursor="VIEW">Light Signature</a>
+          <span class="hud-text site-footer__heading">BOOKING</span>
+          <a href="book.html" class="hud-text" data-cursor="BOOK">Book Now</a>
+          <a href="status.html" class="hud-text" data-cursor="VIEW">Booking Status</a>
+          <a href="#about" class="hud-text" data-cursor="VIEW">Rental Terms</a>
+          <a href="admin/" class="hud-text" data-cursor="ADMIN">Admin Portal</a>
         </div>
         <div class="site-footer__col">
           <span class="hud-text site-footer__heading">CONTACT</span>
-          <a href="#reserve" class="hud-text" data-cursor="RESERVE">Reserve</a>
-          <a href="#reserve" class="hud-text" data-cursor="VIEW">Showrooms</a>
-          <a href="#reserve" class="hud-text" data-cursor="VIEW">Press</a>
-          <a href="#reserve" class="hud-text" data-cursor="VIEW">Legal</a>
+          <a id="footer-phone-1" href="tel:+919000490096" class="hud-text" data-cursor="CALL">90004 90096</a>
+          <a id="footer-phone-2" href="tel:+919000780970" class="hud-text" data-cursor="CALL">90007 80970</a>
+          <a id="footer-whatsapp" href="https://wa.me/919000490096" target="_blank" rel="noopener" class="hud-text" data-cursor="CHAT">WhatsApp</a>
+          <a id="footer-maps" href="https://www.google.com/maps/search/?api=1&query=Saradanagar+Anantapur+Andhra+Pradesh+India" target="_blank" rel="noopener" class="hud-text" data-cursor="MAP">Google Maps</a>
         </div>
       </div>
     </div>
     <div class="site-footer__bottom">
-      <span class="hud-text">© 2026 CHAKRA CARS — FICTIONAL BRAND</span>
-      <span class="hud-text">ALL LIGHT. NO NOISE.</span>
+      <span class="hud-text">© 2027 CHAKRA CARS — CAR RENTALS, ANANTAPUR</span>
+      <span class="hud-text">OFFLINE PAYMENTS ONLY · CASH &amp; UPI</span>
     </div>
   </footer>
 
   <script src="config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/fleet.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

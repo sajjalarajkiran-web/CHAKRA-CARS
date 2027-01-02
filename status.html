@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check Booking Status — CHAKRA CARS</title>
+  <meta name="description" content="Track your CHAKRA CARS booking approval status securely using your booking reference ID and the last 4 digits of your mobile number." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300;125,400&family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/platform.css" />
+</head>
+<body class="native-cursor">
+  <header class="page-nav">
+    <a href="index.html" class="display-wordmark" style="display:flex; flex-direction:column; gap:2px; font-size:13px;">
+      <span>CHAKRA CARS</span>
+      <span class="hud-text" style="font-size:9px; letter-spacing:0.22em; color:var(--gold);">CAR RENTALS</span>
+    </a>
+    <nav class="page-nav__links" aria-label="Primary">
+      <a href="index.html" class="hud-text hide-sm">Home</a>
+      <a href="index.html#our-cars" class="hud-text">Our Cars</a>
+      <a href="book.html" class="hud-text page-nav__cta">Book Now</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="platform-container" style="padding: 0 clamp(20px, 5vw, 56px); max-width: 720px;">
+      <p class="hud-text eyebrow-gold">TRACK REQUEST</p>
+      <h1 class="display-heading" style="margin-bottom: 12px;">Booking Status.</h1>
+      <p class="body-copy" style="color:var(--fog); margin-bottom: 28px;">
+        Enter your booking reference ID and the last 4 digits of the mobile number used during booking.
+      </p>
+
+      <form id="status-form" class="panel" style="display:flex; flex-direction:column; gap:20px;">
+        <div id="status-error" class="notice-box notice-box--error hidden"></div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="ref-id">Reference ID</label>
+            <input id="ref-id" class="form-input" type="text" placeholder="CHK-20270102-AB12" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="mobile-last4">Mobile Last 4 Digits</label>
+            <input id="mobile-last4" class="form-input" type="text" maxlength="4" inputmode="numeric" placeholder="9096" required />
+          </div>
+        </div>
+        <button id="status-btn" type="submit" class="btn-gold" style="align-self:flex-start;">Check Status →</button>
+      </form>
+
+      <div id="status-result" style="margin-top:28px;"></div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const API = window.CHAKRA_API;
+      const form = document.getElementById('status-form');
+      const errBox = document.getElementById('status-error');
+      const resBox = document.getElementById('status-result');
+      const refInput = document.getElementById('ref-id');
+      const last4Input = document.getElementById('mobile-last4');
+      const btn = document.getElementById('status-btn');
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('ref')) refInput.value = params.get('ref');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errBox.classList.add('hidden');
+        resBox.innerHTML = '';
+
+        const ref = refInput.value.trim().toUpperCase();
+        const last4 = last4Input.value.replace(/\D/g, '');
+        if (!ref || last4.length !== 4) {
+          errBox.textContent = 'Enter a valid reference ID and exactly 4 mobile digits.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Checking...';
+        try {
+          const data = await API.invokeFunction('booking-status', {
+            reference_id: ref,
+            mobile_last4: last4
+          });
+          const pay = data.payment || { status: 'unpaid', method: null, amount: 0 };
+          const biz = await API.loadBusinessSettings();
+          const waUrl = API.buildWhatsAppUrl(`Hello ${biz.name}, checking on booking ${data.reference_id} (Status: ${data.status}).`, biz.whatsappNumber);
+
+          resBox.innerHTML = `
+            <div class="panel" style="display:flex; flex-direction:column; gap:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div>
+                  <span class="hud-text" style="color:var(--gold);">${API.escapeHtml(data.reference_id)}</span>
+                  <h2 style="font-family:var(--font-display); font-stretch:125%; font-size:24px; text-transform:uppercase; margin-top:4px;">${API.escapeHtml(data.vehicle?.name || '')} ${API.escapeHtml(data.vehicle?.variant || '')}</h2>
+                </div>
+                <span class="status-badge status-badge--${API.escapeHtml(data.status)}">${API.escapeHtml(data.status)}</span>
+              </div>
+              <div>
+                <div class="summary-row"><span class="hud-text">PICKUP</span><span>${API.formatDateTime(data.pickup_at)}</span></div>
+                <div class="summary-row"><span class="hud-text">RETURN</span><span>${API.formatDateTime(data.return_at)}</span></div>
+                <div class="summary-row"><span class="hud-text">DESTINATION</span><span>${API.escapeHtml(data.destination)}</span></div>
+                <div class="summary-row"><span class="hud-text">ESTIMATED / FINAL</span><strong style="color:var(--gold);">${API.formatINR(data.final_total ?? data.estimated_total)}</strong></div>
+                <div class="summary-row"><span class="hud-text">OFFLINE PAYMENT</span><span class="status-badge status-badge--${API.escapeHtml(pay.status)}">${API.escapeHtml(pay.status.replace('_', ' '))}${pay.method ? ' · ' + API.escapeHtml(pay.method.toUpperCase()) : ''}</span></div>
+              </div>
+              <a href="${waUrl}" target="_blank" rel="noopener" class="btn-outline" style="align-self:flex-start;">Message on WhatsApp →</a>
+            </div>
+          `;
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Check Status →';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

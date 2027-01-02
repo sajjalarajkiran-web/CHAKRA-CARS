@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Your Car — CHAKRA CARS</title>
+  <meta name="description" content="Submit a self-drive car rental booking request at CHAKRA CARS, Saradanagar, Anantapur. Manual approval and offline Cash/UPI payments only." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300;125,400&family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/platform.css" />
+</head>
+<body class="native-cursor">
+  <header class="page-nav">
+    <a href="index.html" class="display-wordmark" style="display:flex; flex-direction:column; gap:2px; font-size:13px;">
+      <span>CHAKRA CARS</span>
+      <span class="hud-text" style="font-size:9px; letter-spacing:0.22em; color:var(--gold);">CAR RENTALS</span>
+    </a>
+    <nav class="page-nav__links" aria-label="Primary">
+      <a href="index.html" class="hud-text hide-sm">Home</a>
+      <a href="index.html#our-cars" class="hud-text">Our Cars</a>
+      <a href="status.html" class="hud-text">Booking Status</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="platform-container" style="padding: 0 clamp(20px, 5vw, 56px);">
+      <p class="hud-text eyebrow-gold">RESERVATION REQUEST</p>
+      <h1 class="display-heading" style="margin-bottom: 12px;">Book Your Car.</h1>
+      <p class="body-copy" style="color:var(--fog); margin-bottom: 32px;">
+        All bookings require manual approval by our team. Payment is offline only (Cash or UPI) after confirmation.
+      </p>
+
+      <div id="backend-banner" class="notice-box hidden" style="margin-bottom: 24px;"></div>
+
+      <!-- 4-Step Progress Bar -->
+      <div class="stepper" role="tablist" aria-label="Booking steps">
+        <div class="stepper__item is-active" data-step-ind="1">
+          <span class="hud-text" style="font-size:10px; color:inherit;">STEP 01</span>
+          <span class="hud-text" style="color:inherit;">Vehicle</span>
+        </div>
+        <div class="stepper__item" data-step-ind="2">
+          <span class="hud-text" style="font-size:10px; color:inherit;">STEP 02</span>
+          <span class="hud-text" style="color:inherit;">Travel Details</span>
+        </div>
+        <div class="stepper__item" data-step-ind="3">
+          <span class="hud-text" style="font-size:10px; color:inherit;">STEP 03</span>
+          <span class="hud-text" style="color:inherit;">Your Details</span>
+        </div>
+        <div class="stepper__item" data-step-ind="4">
+          <span class="hud-text" style="font-size:10px; color:inherit;">STEP 04</span>
+          <span class="hud-text" style="color:inherit;">Review &amp; Submit</span>
+        </div>
+      </div>
+
+      <div id="booking-result" class="hidden"></div>
+
+      <div id="booking-layout" class="booking-layout">
+        <form id="booking-form" class="panel" novalidate>
+          <div id="form-error" class="notice-box notice-box--error hidden" style="margin-bottom:20px;"></div>
+
+          <!-- STEP 1: VEHICLE SELECTION -->
+          <section data-step-panel="1">
+            <p class="hud-text eyebrow-gold">STEP 01 — SELECT VEHICLE</p>
+            <div id="vehicle-options" style="display:flex; flex-direction:column; gap:14px; margin-bottom:28px;"></div>
+            <button type="button" class="btn-gold" data-next="2">Continue to Travel Details →</button>
+          </section>
+
+          <!-- STEP 2: TRAVEL DETAILS -->
+          <section data-step-panel="2" class="hidden">
+            <p class="hud-text eyebrow-gold">STEP 02 — TRAVEL DETAILS</p>
+            <div class="notice-box" style="margin-bottom:24px;">
+              <strong style="color:var(--gold); font-family:var(--font-mono); font-size:10px; letter-spacing:0.12em;">PICKUP LOCATION (NO HOME DELIVERY)</strong><br />
+              <span id="pickup-address-display">Saradanagar, Anantapur, Andhra Pradesh, India</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="pickup-date">Pickup Date *</label>
+                <input id="pickup-date" class="form-input" type="date" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="pickup-time">Pickup Time *</label>
+                <input id="pickup-time" class="form-input" type="time" value="09:00" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="return-date">Expected Return Date *</label>
+                <input id="return-date" class="form-input" type="date" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="return-time">Expected Return Time *</label>
+                <input id="return-time" class="form-input" type="time" value="09:00" required />
+              </div>
+              <div class="form-field form-field--full">
+                <label class="form-label" for="destination">Destination *</label>
+                <input id="destination" class="form-input" type="text" placeholder="e.g., Bengaluru / Tirupati / Local Anantapur" required />
+              </div>
+              <div class="form-field form-field--full">
+                <label class="form-label" for="travel-purpose">Travel Purpose (Optional)</label>
+                <input id="travel-purpose" class="form-input" type="text" placeholder="e.g., Family trip, Business travel" />
+              </div>
+              <div class="form-field form-field--full">
+                <label class="form-label" for="additional-info">Additional Information (Optional)</label>
+                <textarea id="additional-info" class="form-textarea" placeholder="Any notes about pickup timing or trip plans"></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:28px; flex-wrap:wrap;">
+              <button type="button" class="btn-outline" data-prev="1">← Back</button>
+              <button type="button" class="btn-gold" data-next="3">Continue to Customer Details →</button>
+            </div>
+          </section>
+
+          <!-- STEP 3: CUSTOMER DETAILS -->
+          <section data-step-panel="3" class="hidden">
+            <p class="hud-text eyebrow-gold">STEP 03 — CUSTOMER DETAILS</p>
+            <p class="body-copy" style="color:var(--fog); font-size:14px; margin-bottom:20px;">
+              Your personal information is strictly protected and visible only to authorized CHAKRA CARS administrators.
+            </p>
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label class="form-label" for="cust-name">Full Name *</label>
+                <input id="cust-name" class="form-input" type="text" autocomplete="name" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="cust-mobile">Mobile Number *</label>
+                <input id="cust-mobile" class="form-input" type="tel" autocomplete="tel" placeholder="10-digit mobile number" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="cust-email">Email Address (Optional)</label>
+                <input id="cust-email" class="form-input" type="email" autocomplete="email" />
+              </div>
+              <div class="form-field form-field--full">
+                <label class="form-label" for="cust-dl">Driving Licence Number (Optional now, verified at pickup)</label>
+                <input id="cust-dl" class="form-input" type="text" placeholder="APXX..." />
+              </div>
+              <div class="form-field form-field--full">
+                <label class="form-label" for="cust-req">Additional Requirements (Optional)</label>
+                <textarea id="cust-req" class="form-textarea" placeholder="Child seat enquiry, early pickup request, etc."></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:28px; flex-wrap:wrap;">
+              <button type="button" class="btn-outline" data-prev="2">← Back</button>
+              <button type="button" class="btn-gold" data-next="4">Review Price &amp; Request →</button>
+            </div>
+          </section>
+
+          <!-- STEP 4: SERVER QUOTE & SUBMIT -->
+          <section data-step-panel="4" class="hidden">
+            <p class="hud-text eyebrow-gold">STEP 04 — PRICE BREAKDOWN &amp; SUBMIT</p>
+            <div id="step4-breakdown" style="margin-bottom:20px;"></div>
+
+            <div class="notice-box" style="margin-bottom:24px;">
+              <strong style="color:var(--gold); font-family:var(--font-mono); font-size:10px; letter-spacing:0.12em;">OFFLINE PAYMENT ONLY · MANUAL APPROVAL</strong><br />
+              No online payment is collected on this website. After our team manually approves your request, you pay directly via <strong>Cash or UPI</strong> at pickup in Saradanagar, Anantapur. We never ask for UPI PINs, passwords, or card credentials.
+            </div>
+
+            <label style="display:flex; align-items:flex-start; gap:12px; margin-bottom:24px; font-size:14px; color:var(--fog);">
+              <input id="agree-terms" type="checkbox" style="margin-top:4px;" />
+              <span>I understand this is a <strong>PENDING booking request</strong> (not yet confirmed), I will collect the vehicle from Saradanagar, Anantapur with my original driving licence, and payment is offline only.</span>
+            </label>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="button" class="btn-outline" data-prev="3">← Back</button>
+              <button id="submit-booking-btn" type="submit" class="btn-gold">Submit Booking Request</button>
+            </div>
+          </section>
+        </form>
+
+        <!-- Sidebar Summary -->
+        <aside class="panel" aria-label="Booking summary">
+          <p class="hud-text eyebrow-gold">ESTIMATE SUMMARY</p>
+          <div id="summary-box">
+            <p class="body-copy" style="color:var(--fog); font-size:14px;">Select a vehicle and travel dates to calculate your rental estimate.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Portal — CHAKRA CARS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300;125,400&family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/platform.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="native-cursor">
+
+  <!-- LOGIN VIEW -->
+  <div id="admin-login-view" class="admin-login-wrap">
+    <form id="admin-login-form" class="admin-login-card" novalidate>
+      <div>
+        <div class="display-wordmark" style="font-size:18px;">CHAKRA CARS</div>
+        <div class="hud-text" style="color:var(--gold); margin-top:6px;">ADMIN PORTAL · RESTRICTED ACCESS</div>
+      </div>
+
+      <div id="login-notice" class="notice-box hidden"></div>
+      <div id="login-error" class="notice-box notice-box--error hidden"></div>
+
+      <div class="form-field">
+        <label class="form-label" for="login-email">Administrator Email</label>
+        <input id="login-email" class="form-input" type="email" autocomplete="username" required />
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="login-password">Password</label>
+        <input id="login-password" class="form-input" type="password" autocomplete="current-password" required />
+      </div>
+
+      <button id="login-submit" type="submit" class="btn-gold">Sign In →</button>
+      <p class="hud-text" style="font-size:10px;">Individual Supabase Auth logins for Owner (Mama) &amp; Admin. Zero hardcoded passwords.</p>
+      <a href="../index.html" class="hud-text" style="color:var(--fog);">← Back to Website</a>
+    </form>
+  </div>
+
+  <!-- DASHBOARD SHELL -->
+  <div id="admin-app" class="admin-shell hidden">
+    <header class="admin-topbar">
+      <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+        <span class="display-wordmark" style="font-size:14px;">CHAKRA CARS</span>
+        <span class="hud-text" style="color:var(--gold);">ADMIN DASHBOARD</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <span id="admin-identity" class="hud-text" style="color:var(--bone);"></span>
+        <a href="../index.html" target="_blank" class="btn-outline btn-sm">View Site</a>
+        <button id="admin-logout" type="button" class="btn-outline btn-sm">Sign Out</button>
+      </div>
+    </header>
+
+    <nav class="admin-tabs" aria-label="Admin sections">
+      <button type="button" class="admin-tab is-active" data-tab="overview">Overview</button>
+      <button type="button" class="admin-tab" data-tab="bookings">Bookings</button>
+      <button type="button" class="admin-tab" data-tab="vehicles">Vehicles &amp; Photos</button>
+      <button type="button" class="admin-tab" data-tab="pricing">Pricing Rules</button>
+      <button type="button" class="admin-tab" data-tab="settings">Business Settings</button>
+    </nav>
+
+    <main class="admin-content">
+      <div id="admin-toast" class="notice-box hidden" style="margin-bottom:20px;"></div>
+
+      <!-- TAB: OVERVIEW -->
+      <section id="tab-overview" data-panel="overview"></section>
+
+      <!-- TAB: BOOKINGS -->
+      <section id="tab-bookings" data-panel="bookings" class="hidden"></section>
+
+      <!-- TAB: VEHICLES -->
+      <section id="tab-vehicles" data-panel="vehicles" class="hidden"></section>
+
+      <!-- TAB: PRICING -->
+      <section id="tab-pricing" data-panel="pricing" class="hidden"></section>
+
+      <!-- TAB: SETTINGS -->
+      <section id="tab-settings" data-panel="settings" class="hidden"></section>
+    </main>
+  </div>
+
+  <!-- MODAL FOR BOOKING DETAILS / APPROVAL / OFFLINE PAYMENT -->
+  <div id="booking-modal" class="admin-modal hidden" role="dialog" aria-modal="true" aria-label="Booking details">
+    <div id="booking-modal-panel" class="admin-modal__panel"></div>
+  </div>
+
+  <script src="../config.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

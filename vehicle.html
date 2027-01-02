@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Details — CHAKRA CARS</title>
+  <meta name="description" content="Inspect full vehicle details, two-photo gallery, specifications, rental policies, and confirmed availability calendar at CHAKRA CARS, Anantapur." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300;125,400&family=Inter:wght@400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/platform.css" />
+</head>
+<body class="native-cursor">
+  <header class="page-nav">
+    <a href="index.html" class="display-wordmark" style="display:flex; flex-direction:column; gap:2px; font-size:13px;">
+      <span>CHAKRA CARS</span>
+      <span class="hud-text" style="font-size:9px; letter-spacing:0.22em; color:var(--gold);">CAR RENTALS</span>
+    </a>
+    <nav class="page-nav__links" aria-label="Primary">
+      <a href="index.html" class="hud-text hide-sm">Home</a>
+      <a href="index.html#our-cars" class="hud-text is-active">Our Cars</a>
+      <a href="status.html" class="hud-text hide-sm">Status</a>
+      <a href="book.html" class="hud-text page-nav__cta">Book Now</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="platform-container" style="padding: 0 clamp(20px, 5vw, 56px);">
+      <a href="index.html#our-cars" class="text-link hud-text" style="margin-bottom:28px;">← Back to Our Cars</a>
+      <div id="vehicle-root">
+        <div class="hud-text" style="display:flex;align-items:center;gap:10px;"><span class="spinner"></span> Loading vehicle details...</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__bottom" style="padding-top:0;">
+      <span class="hud-text">© 2027 CHAKRA CARS — SARADANAGAR, ANANTAPUR</span>
+      <span class="hud-text">90004 90096 · 90007 80970</span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const API = window.CHAKRA_API;
+      const root = document.getElementById('vehicle-root');
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug') || '';
+
+      let activeMonth = new Date();
+      activeMonth.setDate(1);
+      let bookedSlots = [];
+
+      function isDayBooked(dateObj) {
+        const dayStart = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 0, 0, 0).getTime();
+        const dayEnd = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 23, 59, 59).getTime();
+        return bookedSlots.some((s) => {
+          const ps = new Date(s.pickup_at).getTime();
+          const rs = new Date(s.return_at).getTime();
+          return ps <= dayEnd && rs >= dayStart;
+        });
+      }
+
+      function renderCalendar() {
+        const host = document.getElementById('avail-calendar');
+        if (!host) return;
+        const year = activeMonth.getFullYear();
+        const month = activeMonth.getMonth();
+        const monthLabel = activeMonth.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
+        const firstDow = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const cells = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA']
+          .map((d) => `<div class="calendar-dow hud-text">${d}</div>`)
+          .join('');
+
+        let blanks = '';
+        for (let i = 0; i < firstDow; i++) blanks += '<div class="calendar-day calendar-day--empty"></div>';
+
+        let days = '';
+        for (let day = 1; day <= daysInMonth; day++) {
+          const d = new Date(year, month, day);
+          const past = d.getTime() < today.getTime();
+          const booked = !past && isDayBooked(d);
+          const isToday = d.getTime() === today.getTime();
+          const cls = [
+            'calendar-day',
+            past ? 'calendar-day--past' : '',
+            booked ? 'calendar-day--booked' : '',
+            isToday ? 'calendar-day--today' : ''
+          ].filter(Boolean).join(' ');
+          days += `<div class="${cls}" title="${booked ? 'Confirmed booking on this date' : 'Open for request'}">${day}</div>`;
+        }
+
+        host.innerHTML = `
+          <div class="calendar-header">
+            <button type="button" class="btn-outline" id="cal-prev" style="padding:8px 14px;">←</button>
+            <span class="hud-text" style="color:var(--bone);">${API.escapeHtml(monthLabel)}</span>
+            <button type="button" class="btn-outline" id="cal-next" style="padding:8px 14px;">→</button>
+          </div>
+          <div class="calendar-grid">${cells}${blanks}${days}</div>
+          <div style="display:flex; gap:18px; margin-top:14px; flex-wrap:wrap;">
+            <span class="hud-text" style="font-size:10px;">■ Highlighted Red = Confirmed Booking</span>
+            <span class="hud-text" style="font-size:10px; color:var(--gold);">□ Gold Border = Today</span>
+          </div>
+          <p class="hud-text" style="font-size:10px; margin-top:8px;">Pending requests do not permanently block dates. Final availability is verified upon approval.</p>
+        `;
+
+        document.getElementById('cal-prev').addEventListener('click', () => {
+          activeMonth = new Date(year, month - 1, 1);
+          renderCalendar();
+        });
+        document.getElementById('cal-next').addEventListener('click', () => {
+          activeMonth = new Date(year, month + 1, 1);
+          renderCalendar();
+        });
+      }
+
+      async function init() {
+        const biz = await API.loadBusinessSettings();
+        const { vehicle, connected } = await API.loadVehicleBySlug(slug);
+        if (!vehicle) {
+          root.innerHTML = `<div class="notice-box notice-box--error">Vehicle not found. <a href="index.html#our-cars" style="color:var(--gold); text-decoration:underline;">Return to Our Cars</a>.</div>`;
+          return;
+        }
+        document.title = `${vehicle.name} ${vehicle.variant} — CHAKRA CARS`;
+
+        if (connected) {
+          const from = new Date().toISOString();
+          const to = new Date(Date.now() + 180 * 86400000).toISOString();
+          bookedSlots = await API.loadBookedSlots(vehicle.id, from, to);
+        }
+
+        const badgeClass = vehicle.is_available ? 'status-badge--available' : 'status-badge--unavailable';
+        const badgeLabel = vehicle.is_available ? 'Available for Request' : 'Temporarily Unavailable';
+        const waUrl = API.buildWhatsAppUrl(`Hello ${biz.name}, I want to check availability for ${vehicle.name} (${vehicle.variant}).`, biz.whatsappNumber);
+
+        root.innerHTML = `
+          <div class="detail-grid">
+            <div>
+              ${API.renderGalleryMarkup(vehicle, false)}
+              <div class="panel" style="margin-top:24px;">
+                <p class="hud-text eyebrow-gold">CONFIRMED AVAILABILITY CALENDAR</p>
+                <div id="avail-calendar"></div>
+                ${connected ? '' : '<p class="hud-text" style="margin-top:12px; color:var(--gold);">Offline preview mode — connect Supabase to sync live booked dates.</p>'}
+              </div>
+            </div>
+
+            <div class="panel" style="display:flex; flex-direction:column; gap:24px;">
+              <div>
+                <span class="status-badge ${badgeClass}">${badgeLabel}</span>
+                <h1 class="display-heading" style="margin-top:16px;">${API.escapeHtml(vehicle.name)}</h1>
+                <p class="hud-text" style="color:var(--gold); margin-top:8px;">${API.escapeHtml(vehicle.variant)}</p>
+              </div>
+
+              <div style="border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); padding:18px 0; display:flex; gap:32px; flex-wrap:wrap;">
+                <div>
+                  <span class="hud-text" style="font-size:10px;">DAILY RENTAL</span>
+                  <div class="display-heading" style="font-size:clamp(28px,3vw,40px); margin-top:4px;">${API.formatINR(vehicle.daily_price)}</div>
+                  <span class="hud-text" style="font-size:10px;">PER 24 HOURS</span>
+                </div>
+                ${vehicle.hourly_enabled && vehicle.hourly_price ? `
+                  <div>
+                    <span class="hud-text" style="font-size:10px;">HOURLY RENTAL</span>
+                    <div class="display-heading" style="font-size:clamp(28px,3vw,40px); margin-top:4px; color:var(--gold);">${API.formatINR(vehicle.hourly_price)}</div>
+                    <span class="hud-text" style="font-size:10px;">PER HOUR</span>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="vehicle-specs-row" style="border-top:none; padding-top:0;">
+                <div>
+                  <span class="hud-text vehicle-spec__label">FUEL TYPE</span>
+                  <span class="hud-text vehicle-spec__val">${API.escapeHtml(API.specText(vehicle.fuel_type))}</span>
+                </div>
+                <div>
+                  <span class="hud-text vehicle-spec__label">TRANSMISSION</span>
+                  <span class="hud-text vehicle-spec__val">${API.escapeHtml(API.specText(vehicle.transmission))}</span>
+                </div>
+                <div>
+                  <span class="hud-text vehicle-spec__label">SEATING</span>
+                  <span class="hud-text vehicle-spec__val">${API.escapeHtml(API.specText(vehicle.seating_capacity, 'Seats'))}</span>
+                </div>
+              </div>
+
+              ${vehicle.description ? `<p class="body-copy" style="color:var(--bone);">${API.escapeHtml(vehicle.description)}</p>` : ''}
+
+              <div class="notice-box">
+                <strong style="color:var(--gold); display:block; margin-bottom:6px; font-family:var(--font-mono); font-size:11px; letter-spacing:0.12em;">PICKUP LOCATION &amp; PAYMENT</strong>
+                Collect from: ${API.escapeHtml(biz.pickupAddress)} (No home delivery).<br />
+                Offline payments only via <strong>Cash or UPI</strong> after manual booking approval.
+              </div>
+
+              <div>
+                <p class="hud-text" style="color:var(--gold); margin-bottom:8px;">RENTAL POLICIES</p>
+                <p class="body-copy" style="font-size:14px; color:var(--fog);">${API.escapeHtml(vehicle.policies || 'Valid original driving licence required at handover. Pickup and return at Saradanagar, Anantapur only.')}</p>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <a href="book.html?vehicle=${encodeURIComponent(vehicle.slug)}" class="btn-gold">Book This Car →</a>
+                <a href="${waUrl}" target="_blank" rel="noopener" class="btn-outline">Enquire on WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        `;
+
+        API.bindGallerySwitchers(root);
+        renderCalendar();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+/* ============================================================================
+   CHAKRA CARS — Admin Dashboard Styles (/admin)
+   Flat dark navy & gold executive theme. No gradients, no blur, no shadows.
+   ============================================================================ */
+
+.admin-shell {
+  min-height: 100vh;
+  background-color: var(--asphalt);
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: var(--asphalt);
+}
+
+.admin-login-card {
+  width: min(440px, 100%);
+  border: 1px solid var(--hairline);
+  background-color: var(--navy);
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px clamp(16px, 3vw, 32px);
+  background-color: var(--navy);
+  border-bottom: 1px solid var(--hairline);
+  flex-wrap: wrap;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 clamp(16px, 3vw, 32px);
+  background-color: var(--asphalt);
+  border-bottom: 1px solid var(--hairline);
+  overflow-x: auto;
+}
+
+.admin-tab {
+  padding: 14px 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--fog);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.admin-tab:hover {
+  color: var(--bone);
+}
+
+.admin-tab.is-active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.admin-content {
+  padding: 28px clamp(16px, 3vw, 32px) 64px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 1000px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kpi-card {
+  border: 1px solid var(--hairline);
+  background-color: var(--navy);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kpi-card__value {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-size: clamp(24px, 2.4vw, 34px);
+  color: var(--bone);
+  line-height: 1;
+}
+
+.kpi-card__value--gold {
+  color: var(--gold);
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--hairline);
+  background-color: var(--navy);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  font-size: 13px;
+  vertical-align: top;
+}
+
+.admin-table th {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  background-color: var(--asphalt);
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Vehicle Admin Card + 2-Photo Uploader */
+.admin-vehicle-card {
+  border: 1px solid var(--hairline);
+  background-color: var(--navy);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.photo-slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+@media (max-width: 720px) {
+  .photo-slots {
+    grid-template-columns: 1fr;
+  }
+}
+
+.photo-slot {
+  border: 1px solid var(--hairline);
+  background-color: var(--asphalt);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.photo-slot__preview {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--navy);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.photo-slot__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-slot__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Modal */
+.admin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background-color: rgba(7, 8, 10, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.admin-modal__panel {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--gold-dim);
+  background-color: var(--navy);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid rgba(225, 37, 27, 0.55);
+  color: #F4A8A4;
+  background-color: transparent;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.btn-danger:hover {
+  background-color: var(--taillight);
+  color: #FFFFFF;
+}
+
+.btn-sm {
+  padding: 8px 12px !important;
+  font-size: 10px !important;
+}
+
+.pay-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  background-color: var(--asphalt);
+  border: 1px solid var(--hairline);
+  padding: 12px 14px;
+}
+
+@media (max-width: 640px) {
+  .pay-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -411,12 +411,18 @@ img, canvas {
   opacity: 0.6;
 }
 
+@media (max-width: 900px) {
+  .hide-nav-sm {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
   .site-nav {
     padding: 18px 20px;
   }
   .site-nav__links {
-    gap: 16px;
+    gap: 14px;
   }
   .site-nav__links a {
     font-size: 10px;

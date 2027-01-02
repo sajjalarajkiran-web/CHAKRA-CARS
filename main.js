@@ -42,10 +42,10 @@
     // Hero static frames at 0%, 35%, 65%, 100%
     const heroBox = document.getElementById('hero-reduced');
     const heroCaptions = [
-      { title: 'CHAKRA CARS', sub: 'The city is asleep.' },
-      { title: 'It doesn’t need the city’s light.', sub: '' },
-      { title: 'It brings its own.', sub: '' },
-      { title: 'GT-E', sub: '0–100 KM/H 3.1S · 640 KM RANGE · DUAL MOTOR' }
+      { title: 'WELCOME TO CHAKRA CARS', sub: 'Your Journey, Your Freedom.' },
+      { title: 'Self-drive freedom across Anantapur.', sub: '' },
+      { title: 'Ready whenever your road calls.', sub: '' },
+      { title: 'Pick up & drive.', sub: 'SARADANAGAR, ANANTAPUR · 24/7 SERVICES' }
     ];
     CONFIG.heroChapters.forEach((ch, idx) => {
       const frameIdx = clamp(Math.round(ch.reducedFrame * (CONFIG.frames.hero.count - 1)) + 1, 1, CONFIG.frames.hero.count);
@@ -357,11 +357,13 @@
         }
 
         alpha = clamp(alpha, 0, 1);
-        el.style.opacity = alpha.toFixed(3);
+        // Chapter 01 stays interactive for the Explore Our Cars button
+      el.style.opacity = alpha.toFixed(3);
         const visible = alpha > 0.08;
         el.classList.toggle('is-revealed', visible);
-        if (el.classList.contains('hero-chapter--finale')) {
+        if (el.classList.contains('hero-chapter--finale') || el.classList.contains('hero-chapter--opening')) {
           el.classList.toggle('is-inert', alpha < 0.25);
+          el.style.pointerEvents = alpha >= 0.25 ? 'auto' : 'none';
         }
 
         if (progress >= start - 0.05) activeIdx = idx;

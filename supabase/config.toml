@@ -1,0 +1,19 @@
+project_id = "chakra-cars"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+extra_search_path = ["public", "extensions"]
+
+[functions.calculate-quote]
+verify_jwt = false
+
+[functions.create-booking]
+verify_jwt = false
+
+[functions.booking-status]
+verify_jwt = false
+
+[functions.admin-booking]
+verify_jwt = true
